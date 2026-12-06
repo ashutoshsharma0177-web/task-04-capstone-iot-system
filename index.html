@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capstone IoT System Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f4f6f9; color: #1f2937; }
+    .card { background: #fff; padding: 16px 20px; border-radius: 10px; max-width: 640px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+    .metric { background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .label { font-size: 12px; color: #6b7280; }
+    .value { font-size: 20px; font-weight: bold; margin-top: 4px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Capstone IoT Monitoring Dashboard</h2>
+    <p>Device: <strong>capstone-iot-01</strong> | Status: <span id="status">Online (Simulated)</span></p>
+    <div class="grid">
+      <div class="metric">
+        <div class="label">Temperature</div>
+        <div class="value" id="temp">27.4 °C</div>
+      </div>
+      <div class="metric">
+        <div class="label">Humidity</div>
+        <div class="value" id="humidity">58 %</div>
+      </div>
+      <div class="metric">
+        <div class="label">Actuator</div>
+        <div class="value" id="actuator">OFF</div>
+      </div>
+    </div>
+    <button onclick="refreshTelemetry()">Simulate New Reading</button>
+  </div>
+
+  <script>
+    function refreshTelemetry() {
+      const temp = (22 + Math.random() * 12).toFixed(1);
+      const humidity = Math.floor(40 + Math.random() * 35);
+      const actuatorOn = parseFloat(temp) >= 30.0;
+
+      document.getElementById("temp").textContent = ${temp} °C;
+      document.getElementById("humidity").textContent = ${humidity} %;
+      document.getElementById("actuator").textContent = actuatorOn ? "ON" : "OFF";
+    }
+  </script>
+</body>
+</html>
